@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff4e8d,#6c63ff);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    text-align:center;
+    padding:25px;
+    width:90%;
+    max-width:420px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+h1{
+    font-size:2.3rem;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #fff;
+    }
+    to{
+        text-shadow:0 0 25px yellow,
+        0 0 45px orange;
+    }
+}
+
+.name{
+    font-size:1.7rem;
+    color:#fff48b;
+    margin:15px 0;
+    font-weight:bold;
+}
+
+p{
+    font-size:1rem;
+    line-height:1.6;
+}
+
+button{
+    margin-top:25px;
+    border:none;
+    background:#fff;
+    color:#ff4e8d;
+    padding:14px 28px;
+    border-radius:40px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+/* Balloons */
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:60px;
+    animation:float 10s linear infinite;
+}
+
+.balloon:before{
+    content:"";
+    position:absolute;
+    width:60px;
+    height:70px;
+    border-radius:50%;
+}
+
+.balloon:after{
+    content:"";
+    position:absolute;
+    left:29px;
+    top:70px;
+    width:2px;
+    height:80px;
+    background:#fff;
+}
+
+.red:before{background:#ff4b5c;}
+.blue:before{background:#4fc3f7;}
+.yellow:before{background:#ffd54f;}
+.green:before{background:#81c784;}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+    100%{
+        transform:translateY(-130vh);
+    }
+}
+
+/* Confetti */
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:15px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-20px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+@media(max-width:500px){
+
+h1{
+font-size:1.9rem;
+}
+
+.name{
+font-size:1.5rem;
+}
+
+p{
+font-size:.95rem;
+}
+
+button{
+width:100%;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloon red" style="left:5%;animation-duration:9s;"></div>
+<div class="balloon blue" style="left:25%;animation-duration:11s;"></div>
+<div class="balloon yellow" style="left:55%;animation-duration:10s;"></div>
+<div class="balloon green" style="left:80%;animation-duration:12s;"></div>
+
+<div class="container">
+
+<h1>🎉 Happiieeeeeee bdayyyyyyyyyy..... 🎉</h1>
+
+<div class="name">  ❤️</div>
+
+<p>
+May your day be filled with happiness,
+love, laughter, and unforgettable memories.
+Wishing you success, good health,
+and endless joy in the year ahead!
+🥳🎂🎁
+</p>
+
+<button onclick="celebrate()">🎊 Celebrate 🎊</button>
+
+</div>
+
+<script>
+
+function createConfetti(){
+
+const colors=[
+"#ff4b5c",
+"#ffd54f",
+"#4fc3f7",
+"#81c784",
+"#ffffff",
+"#ff6ec7",
+"#7c4dff"
+];
+
+for(let i=0;i<180;i++){
+
+const c=document.createElement("div");
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+c.style.animationDuration=
+(Math.random()*3+2)+"s";
+
+c.style.opacity=Math.random();
+
+c.style.transform=
+"rotate("+Math.random()*360+"deg)";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},6000);
+
+}
+
+}
+
+createConfetti();
+
+setInterval(createConfetti,5000);
+
+function celebrate(){
+
+createConfetti();
+
+const msg=document.createElement("div");
+
+msg.innerHTML="🎂 Have an Amazing Birthday! 🎂";
+
+msg.style.position="fixed";
+msg.style.top="50%";
+msg.style.left="50%";
+msg.style.transform="translate(-50%,-50%)";
+msg.style.fontSize="2rem";
+msg.style.fontWeight="bold";
+msg.style.color="white";
+msg.style.textShadow="0 0 20px yellow";
+msg.style.zIndex="999";
+
+document.body.appendChild(msg);
+
+setTimeout(()=>{
+msg.remove();
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
